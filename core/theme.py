@@ -42,7 +42,7 @@ ICONS = {
 PAGES = {
     "home": ("cart", "orange"), "forecast": ("forecast", "blue"), "segments": ("users", "purple"),
     "recommend": ("bag", "coral"), "churn": ("alert", "coral"), "clv": ("gem", "cyan"),
-    "stock": ("box", "green"), "pricing": ("tag", "orange"),
+    "stock": ("box", "green"), "pricing": ("tag", "orange"), "report": ("file", "blue"),
 }
 
 LOGO = ("data:image/svg+xml," + quote(

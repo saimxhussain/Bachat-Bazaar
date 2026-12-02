@@ -11,6 +11,7 @@ ML-powered sales assistant for general stores. A mobile-friendly Streamlit web a
 | Grow | Customer Value (CLV) | Gradient Boosting regression |
 | Supply | Stock Alerts | Trend demand forecast + safety stock |
 | Convert | Promotions | Price-elasticity regression + profit-floor optimizer |
+| Evaluate | Model Report | Churn: Logistic Regression & Random Forest vs. neural network (MLP, 5–8 epochs); accuracy, loss, precision, recall, F1, AUC, confusion matrices, per-epoch train/val loss |
 
 ## Dataset
 [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail). Download, unzip, and place `Online Retail.xlsx` in `data/`.
