@@ -20,4 +20,5 @@ nav = st.navigation([
     st.Page("views/stock.py", title="Stock Alerts", icon=":material/inventory_2:"),
     st.Page("views/pricing.py", title="Promotions", icon=":material/sell:"),
 ])
+st.session_state["_page_key"] = nav.title   # gives each page its own AI chat history
 nav.run()

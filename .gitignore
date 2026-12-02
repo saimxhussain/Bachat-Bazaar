@@ -147,3 +147,10 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Python / Streamlit
+__pycache__/
+*.pyc
+.venv/
+.streamlit/secrets.toml
+data/retail_clean.pkl
