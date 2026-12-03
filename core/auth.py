@@ -3,7 +3,8 @@ import hmac
 
 import streamlit as st
 
-from core.theme import LOGO
+from core.data import warm_up
+from core.theme import LOGO, icon
 
 
 def _h(p: str) -> str:
@@ -17,6 +18,28 @@ USERS = {
 
 TEAL = "#0B4F4C"
 
+# Real best sellers from the dataset, with their usual price, for the looping shelf on the login screen.
+SHELF = [
+    ("Regency Cakestand", "£12.75", "gem"), ("Heart T-Light Holder", "£2.95", "sparkle"),
+    ("Party Bunting", "£4.95", "tag"), ("Jumbo Bag Red Retrospot", "£2.08", "bag"),
+    ("Rabbit Night Light", "£2.08", "sparkle"), ("Paper Chain Kit", "£2.95", "box"),
+    ("Bird Ornament", "£1.69", "gem"), ("Chilli Lights", "£5.75", "sparkle"),
+    ("Spotty Bunting", "£4.95", "tag"), ("Jumbo Bag Pink Polkadot", "£2.08", "bag"),
+    ("Record Cover Frame", "£3.75", "box"), ("Keep Calm Doormat", "£7.95", "tag"),
+    ("Cake Tins Pantry", "£4.95", "box"), ("Jam Making Set", "£4.25", "cart"),
+]
+
+
+def _shelf_html() -> str:
+    def chips(items):
+        one = "".join(f'<span class="chip"><span class="pic">{icon(ic)}</span><b>{name}</b><i>{price}</i></span>' for name, price, ic in items)
+        return one + one          # two copies so the loop is seamless
+    half = len(SHELF) // 2
+    return (f'<div class="shelf" aria-hidden="true">'
+            f'<div class="belt"><div class="track">{chips(SHELF[:half])}</div></div>'
+            f'<div class="belt rev"><div class="track">{chips(SHELF[half:])}</div></div></div>')
+
+
 CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@800&display=swap');
@@ -25,7 +48,7 @@ header[data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="stSideb
 [data-testid="stExpandSidebarButton"], footer, [data-testid="InputInstructions"] {{ display:none !important; }}
 
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
-    background: linear-gradient(170deg, {TEAL} 0, #0D5753 330px, #DCE7E6 330px) !important; }}
+    background: linear-gradient(180deg, {TEAL} 0, #0D5753 452px, #DCE7E6 452px) !important; }}
 .block-container {{ max-width: 440px !important; padding: 2.4rem 1.1rem 3rem !important; }}
 
 /* brand + title on the teal band */
@@ -83,6 +106,24 @@ div:has(> [data-testid="stElementContainer"] [data-testid="stFormSubmitButton"])
 [data-testid="stForm"] [data-testid="stAlert"] {{ border-radius:18px !important; margin-top:.4rem; }}
 [data-testid="stForm"] [data-testid="stAlert"] > div {{ background:#FADCD9 !important; border-radius:18px !important; }}
 [data-testid="stForm"] [data-testid="stAlert"] * {{ color:#8A1C12 !important; font-size:.85rem; font-weight:600; }}
+/* looping shelf of best sellers */
+.shelf {{ margin:-.4rem -1.1rem 1.3rem; display:grid; gap:.55rem;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }}
+.shelf .belt {{ overflow:hidden; }}
+.shelf .track {{ display:flex; gap:.55rem; width:max-content; animation:shelf 38s linear infinite; }}
+.shelf .rev .track {{ animation-direction:reverse; animation-duration:44s; }}
+.shelf:hover .track, .shelf:active .track {{ animation-play-state:paused; }}
+@keyframes shelf {{ from {{ transform:translateX(0); }} to {{ transform:translateX(calc(-50% - .275rem)); }} }}
+.shelf .chip {{ display:inline-flex; align-items:center; gap:.5rem; padding:.42rem .9rem .42rem .45rem; border-radius:999px;
+    background:rgba(234,243,242,.09); border:1px solid rgba(169,201,197,.28); white-space:nowrap; }}
+.shelf .pic {{ width:26px; height:26px; border-radius:50%; background:#EEF4F3; display:grid; place-items:center; flex:none; }}
+.ic {{ display:inline-block; background:currentColor; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+    -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; }}
+.shelf .pic .ic {{ width:14px; height:14px; color:#0B4F4C; }}
+.shelf .chip b {{ color:#EAF3F2; font-weight:600; font-size:.8rem; }}
+.shelf .chip i {{ color:#9AD7CF; font-style:normal; font-weight:700; font-size:.78rem; }}
+@media (prefers-reduced-motion:reduce) {{ .shelf .track {{ animation:none; }} }}
 .login-foot {{ text-align:center; color:#4E6B69; font-size:.78rem; margin-top:1.4rem; font-weight:500; }}
 @media (prefers-reduced-motion:reduce) {{ * {{ transition:none !important; }} }}
 </style>
@@ -105,6 +146,8 @@ def require_login():
         '<p>Your sales, stock and customers in one place.</p></div>',
         unsafe_allow_html=True,
     )
+    st.html(_shelf_html())
+    warm_up()   # start loading the sales data while the user types
     with st.form("login"):
         u = st.text_input("Username", placeholder="Enter your username", autocomplete="username")
         p = st.text_input("Password", type="password", placeholder="Enter your password", autocomplete="current-password")

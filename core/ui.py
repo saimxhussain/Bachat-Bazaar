@@ -179,3 +179,19 @@ def plan_rows(items: list):
                     f'<span class="pill {"high" if prio == "High" else "med"}" style="margin-left:auto">{prio}</span>'
                     f'<span class="go">{icon("chevron")}</span></div>')
             st.page_link(path, label=title)
+
+
+# ───────────── first-load screen ─────────────
+LOADING_STEPS = ["Counting every sale…", "Finding your best sellers…",
+                 "Checking which shelves are running low…", "Spotting customers who haven’t been back…"]
+
+
+def loader() -> str:
+    """Full-screen loop shown while the first page after sign-in is being built."""
+    drops = "".join(f'<span class="drop d{i}"><span class="pic">{icon(ic)}</span></span>'
+                    for i, ic in enumerate(["gem", "tag", "box"], 1))
+    msgs = "".join(f'<span style="--i:{i}">{escape(m)}</span>' for i, m in enumerate(LOADING_STEPS))
+    return (f'<div class="bz-load" role="status" aria-live="polite"><div class="inner">'
+            f'<div class="stage">{drops}<span class="cart">{icon("cart")}</span><span class="road"></span></div>'
+            f'<h2>Opening your store</h2><div class="msgs">{msgs}</div>'
+            f'<div class="bar"><i></i></div></div></div>')

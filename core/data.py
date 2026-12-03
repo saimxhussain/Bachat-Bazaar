@@ -1,26 +1,36 @@
+"""Loading + cleaning the sales data.
+
+The raw Excel file takes ~25 s to parse, so the cleaned table is saved as data/retail_clean.parquet
+(3.5 MB, loads in ~0.1 s). The parquet remembers the size of the Excel file it came from; if the Excel
+file is replaced, the parquet is rebuilt automatically.
+
+warm_up() starts loading in a background thread (called from the login screen), so the data is usually
+ready before the user has finished signing in.
+"""
+import threading
 from pathlib import Path
 
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 import streamlit as st
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+CLEAN = DATA_DIR / "retail_clean.parquet"
+
+_lock = threading.Lock()
+_df: pd.DataFrame | None = None
+_thread: threading.Thread | None = None
 
 
-@st.cache_data(show_spinner="Loading dataset (first run takes ~1 min)...")
-def load_data() -> pd.DataFrame:
-    cache = DATA_DIR / "retail_clean.pkl"
-    if cache.exists():
-        try:
-            return pd.read_pickle(cache)
-        except Exception:
-            cache.unlink()
-
-    files = list(DATA_DIR.glob("*.xlsx"))
+def _source() -> Path:
+    files = sorted(DATA_DIR.glob("*.xlsx"))
     if not files:
-        st.error("Put 'Online Retail.xlsx' inside the data/ folder.")
-        st.stop()
+        raise FileNotFoundError("Put 'Online Retail.xlsx' inside the data/ folder.")
+    return files[0]
 
-    df = pd.read_excel(files[0])
+
+def _clean(df: pd.DataFrame) -> pd.DataFrame:
     df["InvoiceNo"] = df.InvoiceNo.astype(str)
     df["StockCode"] = df.StockCode.astype(str)
     df = df[~df.InvoiceNo.str.startswith("C")]                 # drop cancellations
@@ -31,6 +41,67 @@ def load_data() -> pd.DataFrame:
     df["Description"] = df.Description.str.strip().str.title()
     df["Revenue"] = df.Quantity * df.UnitPrice
     df["Date"] = df.InvoiceDate.dt.normalize()
-    df = df.reset_index(drop=True)
-    df.to_pickle(cache)
-    return df
+    return df.reset_index(drop=True)
+
+
+def _read_clean(src: Path) -> pd.DataFrame | None:
+    """The saved clean table, if it was built from this exact Excel file."""
+    try:
+        meta = pq.read_schema(CLEAN).metadata or {}
+        if meta.get(b"source_bytes") != str(src.stat().st_size).encode():
+            return None
+        df = pq.read_table(CLEAN).to_pandas()
+        df["Description"] = df.Description.astype(object)       # same dtype as a fresh Excel load
+        return df
+    except Exception:
+        return None
+
+
+def _write_clean(df: pd.DataFrame, src: Path):
+    try:
+        t = pa.Table.from_pandas(df, preserve_index=False)
+        t = t.replace_schema_metadata({**(t.schema.metadata or {}), b"source_bytes": str(src.stat().st_size).encode()})
+        pq.write_table(t, CLEAN, compression="zstd")
+    except Exception:
+        pass  # read-only disk: we just parse Excel again next time
+
+
+def _load() -> pd.DataFrame:
+    global _df
+    with _lock:
+        if _df is None:
+            src = _source()
+            df = _read_clean(src)
+            if df is None:
+                df = _clean(pd.read_excel(src))
+                _write_clean(df, src)
+            _df = df
+        return _df
+
+
+def warm_up():
+    """Start loading in the background (no-op if already loaded or loading)."""
+    global _thread
+    if _df is None and (_thread is None or not _thread.is_alive()):
+        _thread = threading.Thread(target=lambda: _safe(_load), daemon=True)
+        _thread.start()
+
+
+def _safe(fn):
+    try:
+        fn()
+    except Exception:
+        pass  # load_data() will raise it again and show the message
+
+
+def is_ready() -> bool:
+    return _df is not None
+
+
+@st.cache_data(show_spinner=False)
+def load_data() -> pd.DataFrame:
+    try:
+        return _load()
+    except FileNotFoundError as e:
+        st.error(str(e))
+        st.stop()

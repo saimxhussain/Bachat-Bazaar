@@ -313,6 +313,35 @@ body > div:has(> [role="listbox"]),body > div:has(> div > [role="listbox"]){back
 [data-testid="stSlider"] [data-testid="stTickBarMin"],[data-testid="stSlider"] [data-testid="stTickBarMax"]{color:var(--muted)}
 
 @media (max-width:760px){.js-plotly-plot .modebar-container{display:none !important}}
+/* ── first-load screen: a cart catching products ─────── */
+.bz-load{position:fixed;inset:0;z-index:999990;display:grid;place-items:center;padding:1.5rem;
+  background:radial-gradient(900px 600px at 50% 20%,#11605B 0,var(--teal) 60%);animation:bzfade .25s ease-out}
+@keyframes bzfade{from{opacity:0}to{opacity:1}}
+.bz-load .inner{width:min(360px,100%);text-align:center}
+.bz-load .stage{position:relative;height:150px;margin:0 auto 1.2rem;width:220px}
+.bz-load .cart{position:absolute;left:50%;bottom:18px;width:84px;height:84px;margin-left:-42px;border-radius:26px;
+  background:var(--card);display:grid;place-items:center;box-shadow:inset 0 2px 0 #fff,0 16px 26px -14px rgba(0,0,0,.6);
+  animation:bzbob .9s ease-in-out infinite}
+.bz-load .cart .ic{width:44px;height:44px;color:var(--teal)}
+@keyframes bzbob{0%,100%{transform:translateY(0)}45%{transform:translateY(3px) scale(1.03,.97)}}
+.bz-load .road{position:absolute;left:0;right:0;bottom:6px;height:4px;border-radius:4px;opacity:.55;
+  background:repeating-linear-gradient(90deg,var(--pale) 0 16px,transparent 16px 30px);animation:bzroad .7s linear infinite}
+@keyframes bzroad{to{background-position:-30px 0}}
+.bz-load .drop{position:absolute;left:50%;top:0;margin-left:-17px;opacity:0;animation:bzdrop 2.7s cubic-bezier(.5,0,.75,.4) infinite}
+.bz-load .drop .pic{width:34px;height:34px;border-radius:50%;background:var(--pale);display:grid;place-items:center}
+.bz-load .drop .ic{width:17px;height:17px;color:var(--teal)}
+.bz-load .d1{--x:-46px}.bz-load .d2{--x:4px;animation-delay:.9s}.bz-load .d3{--x:48px;animation-delay:1.8s}
+@keyframes bzdrop{0%{opacity:0;transform:translate(var(--x),-10px) rotate(-20deg)}
+  12%{opacity:1}55%{opacity:1;transform:translate(0,68px) rotate(10deg)}62%,100%{opacity:0;transform:translate(0,78px) scale(.6)}}
+.stApp .bz-load h2{margin:0 0 .5rem;color:var(--on-teal) !important;font-family:'Big Shoulders Display','Montserrat',sans-serif !important;
+  font-weight:800 !important;text-transform:uppercase;letter-spacing:.03em;font-size:2.3rem;line-height:1}
+.bz-load .msgs{position:relative;height:1.5em;color:var(--on-teal-muted);font-weight:600;font-size:.95rem}
+.bz-load .msgs span{position:absolute;inset:0;opacity:0;animation:bzmsg 9.6s infinite;animation-delay:calc(var(--i) * 2.4s)}
+@keyframes bzmsg{0%{opacity:0;transform:translateY(6px)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-6px)}}
+.bz-load .bar{height:6px;margin:1.3rem auto 0;width:70%;border-radius:6px;background:rgba(234,243,242,.15);overflow:hidden}
+.bz-load .bar i{display:block;height:100%;width:40%;border-radius:6px;background:var(--pale);animation:bzbar 1.4s ease-in-out infinite}
+@keyframes bzbar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.bz-load *{animation:none !important}.bz-load .msgs span:first-child,.bz-load .drop{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 """.replace("LOGO_URI", LOGO)
 

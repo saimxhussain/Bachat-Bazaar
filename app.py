@@ -22,4 +22,13 @@ nav = st.navigation([
     st.Page("views/report.py", title="Model Report", icon=":material/analytics:"),
 ])
 st.session_state["_page_key"] = nav.title   # gives each page its own AI chat history
-nav.run()
+
+# First page after sign-in: cover the build-up (models, product photos) with a looping loader.
+cover = st.empty()
+if not st.session_state.get("_ready"):
+    cover.html(ui.loader())
+try:
+    nav.run()
+    st.session_state["_ready"] = True
+finally:
+    cover.empty()
