@@ -313,6 +313,27 @@ body > div:has(> [role="listbox"]),body > div:has(> div > [role="listbox"]){back
 [data-testid="stSlider"] [data-testid="stTickBarMin"],[data-testid="stSlider"] [data-testid="stTickBarMax"]{color:var(--muted)}
 
 @media (max-width:760px){.js-plotly-plot .modebar-container{display:none !important}}
+/* ── buy list rows (Sales Forecast) ──────────────────── */
+.bz-buylist{display:grid;gap:.55rem}
+.bz-buy{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem .9rem;
+  border-radius:20px;background:var(--card-2);box-shadow:var(--inset)}
+.bz-buy .pi{width:40px;height:40px;border-radius:13px;background:var(--teal);display:grid;place-items:center;align-self:start}
+.bz-buy .pi .ic{width:20px;height:20px;color:var(--on-teal)}
+.bz-buy .tx{min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.bz-buy .tx b{font-weight:700;font-size:.9rem;color:var(--ink);line-height:1.25}
+.bz-buy .why{font-size:.78rem;color:var(--ink)}
+.bz-buy .meta{font-size:.72rem;color:var(--muted)}
+.bz-buy .src{font-size:.74rem;font-weight:700;color:var(--teal);text-decoration:underline;width:fit-content}
+.bz-buy .bd{width:fit-content;font-size:.66rem;font-weight:800;letter-spacing:.03em;padding:.1rem .55rem;border-radius:var(--r-pill);margin-bottom:.15rem}
+.bz-buy .bd.out{background:var(--red-soft);color:var(--red)}.bz-buy .bd.low{background:var(--amber-soft);color:var(--amber)}
+.bz-buy .bd.hot{background:#E39B4B;color:#fff}.bz-buy .bd.new{background:var(--teal);color:var(--on-teal)}
+.bz-buy .bd.ok{background:var(--card);color:var(--muted)}
+.bz-buy .q{text-align:right;min-width:74px}
+.bz-buy .q small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.bz-buy .q strong{display:block;font-size:1.35rem;font-weight:800;color:var(--teal);line-height:1.1}
+.bz-buy .q span{display:block;font-size:.7rem;color:var(--muted);white-space:nowrap}
+@media (max-width:420px){.bz-buy{grid-template-columns:minmax(0,1fr) auto}.bz-buy .pi{display:none}}
+
 /* ── first-load screen: a cart catching products ─────── */
 .bz-load{position:fixed;inset:0;z-index:999990;display:grid;place-items:center;padding:1.5rem;
   background:radial-gradient(900px 600px at 50% 20%,#11605B 0,var(--teal) 60%);animation:bzfade .25s ease-out}

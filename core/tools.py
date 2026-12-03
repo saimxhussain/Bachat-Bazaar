@@ -34,7 +34,7 @@ def _match(df, query):
 
 
 def _money(x):
-    return f"£{x:,.0f}"
+    return f"Rs {x:,.0f}"
 
 
 def _table(t: pd.DataFrame) -> str:
@@ -55,7 +55,7 @@ def store_overview() -> str:
     top["Revenue"] = top.Revenue.map(_money)
     countries = df.groupby("Country").Revenue.sum().nlargest(5).map(_money)
     return (f"Data covers {df.Date.min():%d %b %Y} to {df.Date.max():%d %b %Y} (latest day in the data = 'today'). "
-            f"Currency: GBP.\n"
+            f"Currency: Pakistani rupees (Rs).\n"
             f"Totals: revenue {_money(df.Revenue.sum())}, {df.InvoiceNo.nunique():,} orders, "
             f"{df.CustomerID.nunique():,} known customers, {df.StockCode.nunique():,} products, "
             f"{df.Country.nunique()} countries.\n"

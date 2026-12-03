@@ -26,6 +26,7 @@ stock = M.demo_stock(dem)
 if up is not None:
     u = pd.read_csv(up, dtype={"StockCode": str})
     stock = u.set_index("StockCode").OnHand
+    st.session_state["stock_upload"] = stock      # the buy list on Sales Forecast uses it too
     st.success(f"Using your stock file ({len(u)} rows).")
 else:
     st.download_button("Download CSV template (demo stock)", template.to_csv(index=False).encode(), "stock_template.csv")

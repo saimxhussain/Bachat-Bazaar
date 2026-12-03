@@ -23,8 +23,8 @@ act = plan[plan.discount > 0]
 
 m = st.columns(3)
 m[0].metric("Products worth discounting", f"{len(act)} / {len(plan)}")
-m[1].metric("Extra revenue / week", f"£{act.revenue_gain.sum():,.0f}")
-m[2].metric("Profit change / week", f"£{act.profit_change.sum():,.0f}")
+m[1].metric("Extra revenue / week", f"Rs {act.revenue_gain.sum():,.0f}")
+m[2].metric("Profit change / week", f"Rs {act.profit_change.sum():,.0f}")
 
 st.subheader("Best promotions")
 show = act.sort_values("revenue_gain", ascending=False).head(20)[["Product", "price", "elasticity", "discount",
@@ -39,8 +39,8 @@ row = el.loc[pick]
 d = np.linspace(0, 0.3, 31)
 u, rev, prof = M.simulate(row.price, row.weekly_units, row.elasticity, cost, d)
 fig = go.Figure()
-fig.add_scatter(x=d * 100, y=rev, name="Revenue £/week")
-fig.add_scatter(x=d * 100, y=prof, name="Profit £/week")
+fig.add_scatter(x=d * 100, y=rev, name="Revenue Rs/week")
+fig.add_scatter(x=d * 100, y=prof, name="Profit Rs/week")
 fig.update_layout(xaxis_title="Discount %", title=f"Elasticity {row.elasticity:.2f} ({row.source})", legend=dict(orientation="h"))
 st.plotly_chart(fig, width="stretch")
 

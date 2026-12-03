@@ -44,7 +44,7 @@ with tab1:
                "and the partial last day were removed.")
 
     monthly = df.groupby(pd.Grouper(key="Date", freq="MS")).Revenue.sum()
-    show_chart(px.bar(monthly, title="Monthly revenue (£)", labels={"value": "£", "Date": ""}).update_layout(showlegend=False))
+    show_chart(px.bar(monthly, title="Monthly revenue (Rs)", labels={"value": "Rs", "Date": ""}).update_layout(showlegend=False))
 
     st.subheader("Churn label")
     st.write(f"For every customer we look only at what was known on **{r['cutoff'] - pd.Timedelta(days=1):%d %b %Y}**. "

@@ -7,6 +7,7 @@ file is replaced, the parquet is rebuilt automatically.
 warm_up() starts loading in a background thread (called from the login screen), so the data is usually
 ready before the user has finished signing in.
 """
+import os
 import threading
 from pathlib import Path
 
@@ -17,6 +18,19 @@ import streamlit as st
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 CLEAN = DATA_DIR / "retail_clean.parquet"
+
+
+def gbp_to_pkr() -> float:
+    """Rupees per pound. The source data is in GBP; the whole app shows PKR.
+    Set GBP_TO_PKR in Streamlit secrets or the environment to use today's rate."""
+    try:
+        v = st.secrets.get("GBP_TO_PKR", "")
+    except Exception:
+        v = ""
+    try:
+        return float(v or os.getenv("GBP_TO_PKR") or 375.0)
+    except ValueError:
+        return 375.0
 
 _lock = threading.Lock()
 _df: pd.DataFrame | None = None
@@ -99,9 +113,14 @@ def is_ready() -> bool:
 
 
 @st.cache_data(show_spinner=False)
-def load_data() -> pd.DataFrame:
+def load_data(rate: float | None = None) -> pd.DataFrame:
+    """Cleaned sales, with UnitPrice and Revenue in Pakistani rupees."""
     try:
-        return _load()
+        df = _load().copy()
     except FileNotFoundError as e:
         st.error(str(e))
         st.stop()
+    rate = rate or gbp_to_pkr()
+    df["UnitPrice"] = df.UnitPrice * rate
+    df["Revenue"] = df.Revenue * rate
+    return df

@@ -20,6 +20,16 @@ def owner() -> str:
     return v or os.getenv("OWNER_NAME") or "Hussain"
 
 
+def pk_tz():
+    """The owner's time zone (Pakistan by default)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(os.getenv("OWNER_TZ", "Asia/Karachi"))
+    except Exception:
+        from datetime import timedelta, timezone
+        return timezone(timedelta(hours=5))
+
+
 def greeting() -> str:
     try:
         from zoneinfo import ZoneInfo
@@ -30,9 +40,12 @@ def greeting() -> str:
 
 
 def money(v: float) -> str:
-    if abs(v) >= 1e6:
-        return f"£{v / 1e6:,.2f}M"
-    return f"£{v:,.0f}"
+    """Rupees, Pakistani style: Rs 4,780 · Rs 12.5 lakh · Rs 3.75 crore."""
+    if abs(v) >= 1e7:
+        return f"Rs {v / 1e7:,.2f} crore"
+    if abs(v) >= 1e5:
+        return f"Rs {v / 1e5:,.1f} lakh"
+    return f"Rs {v:,.0f}"
 
 
 def pct_change(cur: float, prev: float):

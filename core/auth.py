@@ -3,7 +3,7 @@ import hmac
 
 import streamlit as st
 
-from core.data import warm_up
+from core.data import gbp_to_pkr, warm_up
 from core.theme import LOGO, icon
 
 
@@ -18,21 +18,23 @@ USERS = {
 
 TEAL = "#0B4F4C"
 
-# Real best sellers from the dataset, with their usual price, for the looping shelf on the login screen.
+# Real best sellers from the dataset, with their usual price in GBP (shown in rupees), for the login shelf.
 SHELF = [
-    ("Regency Cakestand", "£12.75", "gem"), ("Heart T-Light Holder", "£2.95", "sparkle"),
-    ("Party Bunting", "£4.95", "tag"), ("Jumbo Bag Red Retrospot", "£2.08", "bag"),
-    ("Rabbit Night Light", "£2.08", "sparkle"), ("Paper Chain Kit", "£2.95", "box"),
-    ("Bird Ornament", "£1.69", "gem"), ("Chilli Lights", "£5.75", "sparkle"),
-    ("Spotty Bunting", "£4.95", "tag"), ("Jumbo Bag Pink Polkadot", "£2.08", "bag"),
-    ("Record Cover Frame", "£3.75", "box"), ("Keep Calm Doormat", "£7.95", "tag"),
-    ("Cake Tins Pantry", "£4.95", "box"), ("Jam Making Set", "£4.25", "cart"),
+    ("Regency Cakestand", 12.75, "gem"), ("Heart T-Light Holder", 2.95, "sparkle"),
+    ("Party Bunting", 4.95, "tag"), ("Jumbo Bag Red Retrospot", 2.08, "bag"),
+    ("Rabbit Night Light", 2.08, "sparkle"), ("Paper Chain Kit", 2.95, "box"),
+    ("Bird Ornament", 1.69, "gem"), ("Chilli Lights", 5.75, "sparkle"),
+    ("Spotty Bunting", 4.95, "tag"), ("Jumbo Bag Pink Polkadot", 2.08, "bag"),
+    ("Record Cover Frame", 3.75, "box"), ("Keep Calm Doormat", 7.95, "tag"),
+    ("Cake Tins Pantry", 4.95, "box"), ("Jam Making Set", 4.25, "cart"),
 ]
 
 
 def _shelf_html() -> str:
     def chips(items):
-        one = "".join(f'<span class="chip"><span class="pic">{icon(ic)}</span><b>{name}</b><i>{price}</i></span>' for name, price, ic in items)
+        rate = gbp_to_pkr()
+        one = "".join(f'<span class="chip"><span class="pic">{icon(ic)}</span><b>{name}</b><i>Rs {price * rate:,.0f}</i></span>'
+                      for name, price, ic in items)
         return one + one          # two copies so the loop is seamless
     half = len(SHELF) // 2
     return (f'<div class="shelf" aria-hidden="true">'

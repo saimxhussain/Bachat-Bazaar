@@ -4,7 +4,7 @@ ML-powered sales assistant for general stores. A mobile-friendly Streamlit web a
 
 | Stage | Tool | ML method |
 |---|---|---|
-| Plan | Sales Forecast | Gradient Boosting (time series, 28-day backtest) |
+| Plan | Sales Forecast | Buy list (what and how much to order) from your sales + products trending online in Pakistan; Gradient Boosting revenue forecast |
 | Understand | Customer Segments | RFM + K-Means |
 | Sell more | Recommendations | Market-basket analysis (lift, confidence) |
 | Retain | Churn Risk | Random Forest |
@@ -30,6 +30,10 @@ Phone test on the same Wi-Fi: `streamlit run app.py --server.address 0.0.0.0` �
 1. Push this repo (including `data/Online Retail.xlsx`, ~23 MB, push with git, not browser upload).
 2. share.streamlit.io → New app → main file `app.py`.
 3. App settings → Secrets → add `OPENROUTER_API_KEY = "..."`.
+   Optional: `GBP_TO_PKR = 375` (rupees per pound; the source data is in GBP, the app shows PKR).
+
+The Sales Forecast page searches the web once a day for products trending in Pakistan (GPT-4o mini with
+OpenRouter's web search, about US$0.02 per search).
 
 ## Results on the dataset
 - Forecast: ~19% error (WAPE) on the unseen last 28 days, beating a same-weekday-last-week baseline.

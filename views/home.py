@@ -55,7 +55,7 @@ with main:
         col = {"Revenue": ("Revenue", "sum"), "Orders": ("InvoiceNo", "nunique"), "Customers": ("CustomerID", "nunique")}[metric]
         series = cur.groupby(pd.Grouper(key="Date", freq=freq))[col[0]].agg(col[1])
         series = series[series > 0]
-        fmt = "£%{y:,.0f}" if metric == "Revenue" else "%{y:,.0f}"
+        fmt = "Rs %{y:,.0f}" if metric == "Revenue" else "%{y:,.0f}"
         fig = go.Figure(go.Scatter(
             x=series.index, y=series.values, mode="lines", line=dict(color="#0B4F4C", width=2.6, shape="spline", smoothing=1),
             fill="tozeroy", fillcolor="rgba(46,156,147,.18)",
@@ -63,7 +63,7 @@ with main:
         fig.update_layout(template="bazaar", height=300, margin=dict(l=0, r=0, t=6, b=0), showlegend=False,
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#0A2E2C"))
         fig.update_xaxes(showgrid=False, tickformat="%b %d")
-        fig.update_yaxes(gridcolor="#D6E3E1", rangemode="tozero", tickprefix="£" if metric == "Revenue" else "", tickformat="~s")
+        fig.update_yaxes(gridcolor="#D6E3E1", rangemode="tozero", tickprefix="Rs " if metric == "Revenue" else "", tickformat="~s")
         st.plotly_chart(fig, width="stretch")
 
     # ── top products + recent orders ─────────────────────────────────────
@@ -123,10 +123,10 @@ def full_context():
     el, _ = M.price_elasticity(df)
     promo = M.promo_plan(el).sort_values("revenue_gain", ascending=False).head(4)
     promo = promo.assign(product=[names[i] for i in promo.index])[["product", "discount", "unit_lift", "revenue_gain"]].round(2)
-    return (f"Next 14 days forecast revenue: £{f['forecast'].sum():,.0f} (last 14 days: £{last:,.0f}).\n"
+    return (f"Next 14 days forecast revenue: Rs {f['forecast'].sum():,.0f} (last 14 days: Rs {last:,.0f}).\n"
             f"Segments:\n{seg.to_string()}\nHighest value-at-risk customers (churn probability):\n{risk.to_string()}\n"
             f"Stock alerts (demo stock):\n{alerts.to_string()}\nBundle ideas:\n{pairs.to_string(index=False)}\n"
-            f"Best promotions (weekly £ gain):\n{promo.to_string(index=False)}")
+            f"Best promotions (weekly Rs gain):\n{promo.to_string(index=False)}")
 
 
 with st.container(key="card-ai"):
@@ -141,5 +141,5 @@ with st.container(key="card-ai"):
     if "plan" in st.session_state:
         st.markdown(st.session_state["plan"])
 
-    chat_panel(st.session_state.get("ctx_home", f"Store totals: revenue £{df.Revenue.sum():,.0f}, "
+    chat_panel(st.session_state.get("ctx_home", f"Store totals: revenue Rs {df.Revenue.sum():,.0f}, "
                                                   f"{df.CustomerID.nunique()} customers. Press the action-plan button for full model output."))

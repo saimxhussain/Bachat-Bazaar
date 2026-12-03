@@ -21,14 +21,14 @@ c[3].metric("Base churn rate", f"{cm['base_rate']:.0%}")
 
 thr = st.slider("Flag customers above churn probability", 0.3, 0.9, 0.6, 0.05)
 risky = s[s.churn_prob >= thr].sort_values("value_at_risk", ascending=False)
-st.metric("Customers flagged", f"{len(risky):,}", f"£{risky.value_at_risk.sum():,.0f} value at risk")
+st.metric("Customers flagged", f"{len(risky):,}", f"Rs {risky.value_at_risk.sum():,.0f} value at risk")
 
 st.plotly_chart(px.histogram(s, x="churn_prob", nbins=30, title="Churn probability across all customers"),
                 width="stretch")
 st.subheader("Call these customers first")
 show = risky.head(25)[["recency", "frequency", "monetary", "churn_prob", "value_at_risk"]].round(2)
-st.dataframe(show.rename(columns={"recency": "Days since order", "frequency": "Orders", "monetary": "Spent £",
-                                  "churn_prob": "Churn prob", "value_at_risk": "Value at risk £"}),
+st.dataframe(show.rename(columns={"recency": "Days since order", "frequency": "Orders", "monetary": "Spent (Rs)",
+                                  "churn_prob": "Churn prob", "value_at_risk": "Value at risk (Rs)"}),
              width="stretch")
 st.download_button("Download full at-risk list (CSV)", risky.round(2).to_csv().encode(), "at_risk_customers.csv")
 
@@ -37,5 +37,5 @@ st.plotly_chart(px.bar(m["importances"], orientation="h", title="What drives chu
                 width="stretch")
 
 chat_panel(f"Churn model (Random Forest, {horizon}-day window): AUC {cm['auc']:.2f}, recall {cm['recall']:.0%}. "
-           f"{len(risky)} customers above {thr:.0%} risk, £{risky.value_at_risk.sum():,.0f} value at risk.\n"
+           f"{len(risky)} customers above {thr:.0%} risk, Rs {risky.value_at_risk.sum():,.0f} value at risk.\n"
            "Top at-risk customers:\n" + show.head(8).to_string())

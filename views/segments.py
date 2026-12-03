@@ -17,7 +17,7 @@ c = st.columns(2)
 c[0].metric("Customers", f"{len(rfm):,}")
 c[1].metric("Cluster quality (silhouette)", f"{r['silhouette']:.2f}")
 
-st.dataframe(summ.rename(columns={"AvgSpend": "Avg spend £", "Revenue": "Revenue £", "RevenueShare": "Revenue %",
+st.dataframe(summ.rename(columns={"AvgSpend": "Avg spend (Rs)", "Revenue": "Revenue (Rs)", "RevenueShare": "Revenue %",
                                   "Recency": "Days since last order"}), width="stretch")
 
 col = st.columns(2)

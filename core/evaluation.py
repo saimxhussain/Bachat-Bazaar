@@ -30,9 +30,9 @@ FEATURE_INFO = {
     "recency": "Days since the customer's last order",
     "tenure": "Days since the customer's first order",
     "frequency": "Number of orders",
-    "monetary": "Total spend (£)",
+    "monetary": "Total spend (Rs)",
     "n_products": "Number of different products bought",
-    "aov": "Average order value (£)",
+    "aov": "Average order value (Rs)",
     "avg_gap": "Average days between orders",
     "orders_90d": "Orders in the last 90 days",
 }

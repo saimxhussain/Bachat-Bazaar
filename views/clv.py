@@ -17,9 +17,9 @@ s = s.assign(tier=np.select([s.clv_12m >= s.clv_12m.quantile(.9), s.clv_12m >= s
 
 top20 = s.monetary.sort_values(ascending=False).head(int(len(s) * .2)).sum() / s.monetary.sum()
 c = st.columns(3)
-c[0].metric("Predicted 12-month value (all customers)", f"£{s.clv_12m.sum():,.0f}")
+c[0].metric("Predicted 12-month value (all customers)", f"Rs {s.clv_12m.sum():,.0f}")
 c[1].metric("Top 20% of customers = ", f"{top20:.0%} of revenue", help="Pareto / 80-20 rule")
-c[2].metric("Model error (MAE, 90 days)", f"£{cv['mae']:,.0f}")
+c[2].metric("Model error (MAE, 90 days)", f"Rs {cv['mae']:,.0f}")
 
 tiers = s.groupby("tier").agg(Customers=("clv_12m", "size"), AvgCLV=("clv_12m", "mean"), TotalCLV=("clv_12m", "sum")).round(0)
 st.dataframe(tiers, width="stretch")
@@ -28,8 +28,8 @@ st.plotly_chart(px.histogram(s[s.clv_12m > 0], x="clv_12m", nbins=40, log_y=True
 
 st.subheader("Top 20 customers by predicted value")
 top = s.sort_values("clv_12m", ascending=False).head(20)[["frequency", "monetary", "recency", "clv_12m"]].round(0)
-st.dataframe(top.rename(columns={"frequency": "Orders", "monetary": "Spent so far £", "recency": "Days since order",
-                                 "clv_12m": "Predicted 12m £"}), width="stretch")
+st.dataframe(top.rename(columns={"frequency": "Orders", "monetary": "Spent so far (Rs)", "recency": "Days since order",
+                                 "clv_12m": "Predicted 12m (Rs)"}), width="stretch")
 st.caption("Method: Gradient Boosting predicts spend in the next 90 days from past behaviour; ×365/90 gives the "
            "12-month estimate. Estimate only, since the data covers just one year.")
 
