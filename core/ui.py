@@ -148,7 +148,7 @@ def top_products(rows: list, note: str):
                 f'<span class="s">Code {escape(str(r["code"]))}</span></div></div>'
                 f'<span>{r["units"]:,.0f}</span><span>{money(r["revenue"])}</span>'
                 f'<span class="{stock_cls.get(r["stock"], "st-na")}"><i class="dot"></i>{escape(st_txt)}</span>'
-                f'<div class="tc t-green" style="--c:{"#16A34A" if (tp or 0) >= 0 else "#DC2626"}">{spark(r["series"], 56, 24, 2)}{trend}</div></div>')
+                f'<div class="tc t-green" style="--c:{"#127A4B" if (tp or 0) >= 0 else "#B42318"}">{spark(r["series"], 56, 24, 2)}{trend}</div></div>')
     out += f'</div></div><p class="bz-note">{escape(note)}</p>'
     st.html(out)
 

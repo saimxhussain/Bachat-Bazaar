@@ -13,41 +13,44 @@ USERS = {
     "imtiaz_001": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",  # admin
 }
 
-YELLOW = "#FDB913"
+TEAL = "#0B4F4C"
 
 CSS = f"""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@800&display=swap');
+.stApp, .stApp :is(p,label,input,button) {{ font-family:'Montserrat','Segoe UI',sans-serif !important; }}
 header[data-testid="stHeader"], [data-testid="stSidebar"],
 [data-testid="stSidebarCollapsedControl"], footer {{ display:none !important; }}
 
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
-    background: linear-gradient({YELLOW} 0, {YELLOW} 300px, #ffffff 300px) !important;
+    background: linear-gradient({TEAL} 0, {TEAL} 300px, #DCE7E6 300px) !important;
 }}
 .block-container {{ max-width: 420px !important; padding-top: 3rem !important; }}
 
-.login-head h1 {{ color:#000 !important; font-size:2.2rem; font-weight:800; margin:0 0 .4rem 0; padding:0; }}
-.login-head p  {{ color:#000 !important; font-size:.9rem; font-weight:500; margin:0 0 1.6rem 0; line-height:1.4; }}
+[data-testid="stMarkdownContainer"] .login-head h1 {{ color:#EAF3F2 !important; font-family:'Big Shoulders Display','Montserrat',sans-serif !important; text-transform:uppercase; letter-spacing:.02em; font-size:3rem; line-height:1; font-weight:800; margin:0 0 .4rem 0; padding:0; }}
+.login-head p  {{ color:#A9C9C5 !important; font-size:.9rem; font-weight:500; margin:0 0 1.6rem 0; line-height:1.4; }}
 
 [data-testid="stForm"] {{
-    background:#fff !important; border:none !important; border-radius:32px !important;
-    padding:28px 22px 24px 22px !important; box-shadow:0 10px 30px rgba(0,0,0,.12) !important;
+    background:#EEF4F3 !important; border:none !important; border-radius:32px !important;
+    padding:28px 22px 24px 22px !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 18px 36px -18px rgba(6,47,45,.6) !important;
 }}
-[data-testid="stForm"] label p {{ color:#555 !important; font-size:.8rem !important; font-weight:600 !important; }}
+[data-testid="stForm"] label p {{ color:#4E6B69 !important; font-size:.8rem !important; font-weight:600 !important; }}
 [data-testid="stForm"] [data-baseweb="input"],
 [data-testid="stForm"] [data-baseweb="base-input"] {{
-    background:#F4F4F4 !important; border:none !important; border-radius:999px !important;
+    background:#DCE7E6 !important; border:none !important; border-radius:999px !important;
 }}
 [data-testid="stForm"] input {{
-    background:#F4F4F4 !important; color:#000 !important; border-radius:999px !important;
+    background:#DCE7E6 !important; color:#0A2E2C !important; border-radius:999px !important;
     padding:14px 20px !important;
 }}
 [data-testid="stForm"] [data-testid="stFormSubmitButton"] button {{
-    width:100%; background:#000 !important; color:#fff !important; border:none !important;
+    width:100%; background:#0B4F4C !important; color:#EAF3F2 !important; text-transform:uppercase; letter-spacing:.08em; border:none !important;
     border-radius:999px !important; padding:14px 0 !important; font-weight:700 !important;
     margin-top:.6rem;
 }}
-[data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover {{ background:#222 !important; }}
-.login-foot {{ text-align:center; color:#888; font-size:.75rem; margin-top:1.2rem; }}
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover {{ background:#0F625E !important; }}
+[data-testid="stFormSubmitButton"], [data-testid="stFormSubmitButton"] > div {{ width:100% !important; }}
+.login-foot {{ text-align:center; color:#4E6B69; font-size:.75rem; margin-top:1.2rem; }}
 </style>
 """
 

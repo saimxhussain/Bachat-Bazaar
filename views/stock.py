@@ -44,7 +44,7 @@ st.dataframe(view.rename(columns={"on_hand": "On hand", "days_cover": "Days of c
                                   "reorder_point": "Reorder point", "order_qty": "Order qty"}), width="stretch")
 st.plotly_chart(px.bar(plan.sort_values("days_cover").head(15), x="days_cover", y="Product", color="status",
                        orientation="h", title="Lowest days of cover",
-                       color_discrete_map={"Stock-out risk": "#d62728", "Reorder now": "#ff7f0e", "OK": "#2ca02c"}),
+                       color_discrete_map={"Stock-out risk": "#C2412D", "Reorder now": "#E39B4B", "OK": "#2E9C93"}),
                 width="stretch")
 st.caption("Demand = 12-week linear trend (kept within 0.5-2x the average). Safety stock = z × demand volatility × √lead time.")
 

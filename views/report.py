@@ -54,7 +54,7 @@ with tab1:
     a, b = st.columns(2)
     with a:
         show_chart(px.pie(values=bal.values, names=bal.index, title="Class balance", hole=.45,
-                          color=bal.index, color_discrete_map={"Active (0)": "#12B76A", "Churned (1)": "#F0405E"}))
+                          color=bal.index, color_discrete_map={"Active (0)": "#0B4F4C", "Churned (1)": "#D9645A"}))
     b.markdown(f"- Churned: **{y.sum():,}** ({pct(y.mean())})\n- Active: **{(1 - y).sum():,}** ({pct(1 - y.mean())})\n"
                f"- Classes are reasonably balanced, so accuracy is meaningful, but we also report F1, precision and recall.\n"
                f"- A model that always guesses the most common class would score **{pct(max(y.mean(), 1 - y.mean()))}** accuracy. "
@@ -66,7 +66,7 @@ with tab1:
     st.dataframe(feats, width="stretch")
     show_chart(px.box(X.assign(Label=y.map({0: "Active", 1: "Churned"})), x="Label", y="recency", color="Label",
                            points=False, title="Days since last order", labels={"Label": "", "recency": "days"},
-                           color_discrete_map={"Active": "#12B76A", "Churned": "#F0405E"}), showlegend=False)
+                           color_discrete_map={"Active": "#0B4F4C", "Churned": "#D9645A"}), showlegend=False)
     corr = X.corrwith(y, method="spearman").sort_values()
     show_chart(px.bar(corr, orientation="h", title="Correlation with churn (Spearman)",
                       labels={"value": "correlation", "index": ""}), showlegend=False, margin_l=95)
@@ -104,8 +104,8 @@ with tab3:
     show = table.rename(columns={"accuracy": "Accuracy", "loss": "Loss (log loss)", "precision": "Precision",
                                  "recall": "Recall", "f1": "F1-score", "auc": "AUC"})
     st.dataframe(show.style.format("{:.3f}").highlight_max(subset=["Accuracy", "Precision", "Recall", "F1-score", "AUC"],
-                                                          color="#D1FADF")
-                 .highlight_min(subset=["Loss (log loss)"], color="#D1FADF"), width="stretch")
+                                                          color="#BFE3DE")
+                 .highlight_min(subset=["Loss (log loss)"], color="#BFE3DE"), width="stretch")
     st.caption(f"Green = best in column. Baseline (always guess the most common class): accuracy {pct(r['majority_acc'])}.")
     long = table[["accuracy", "precision", "recall", "f1", "auc"]].reset_index(names="Model").melt("Model")
     show_chart(px.bar(long, x="variable", y="value", color="Model", barmode="group", title="Model comparison",
@@ -116,7 +116,7 @@ with tab3:
     for col, (name, res) in zip(cols, r["results"].items()):
         cm = res["confusion"]
         fig = go.Figure(go.Heatmap(z=cm, x=["Pred. active", "Pred. churn"], y=["Actual active", "Actual churn"],
-                                   text=cm, texttemplate="%{text}", colorscale="Blues", showscale=False))
+                                   text=cm, texttemplate="%{text}", colorscale=[[0, "#EEF4F3"], [1, "#0B4F4C"]], showscale=False))
         fig.update_xaxes(showticklabels=True, side="bottom")
         fig.update_yaxes(showticklabels=True, autorange="reversed")
         with col:
